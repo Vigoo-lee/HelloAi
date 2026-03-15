@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>飞机大战 - Web 版</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="game-shell">
+      <header class="game-header">
+        <h1>飞机大战</h1>
+        <p>方向键或 WASD 移动，空格或点击发射子弹</p>
+      </header>
+
+      <main class="game-main">
+        <section class="hud">
+          <div class="hud-item">
+            <span class="label">积分</span>
+            <span id="score">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="label">血量</span>
+            <span id="hpText">100 / 100</span>
+          </div>
+          <div class="hp-bar" aria-label="HP">
+            <div id="hpFill" class="hp-bar-fill"></div>
+          </div>
+          <div class="hud-item">
+            <span class="label">飞机等级</span>
+            <span id="planeLevel">1</span>
+          </div>
+          <div class="hud-item">
+            <span class="label">难度</span>
+            <select id="difficulty">
+              <option value="easy">简单</option>
+              <option value="normal" selected>普通</option>
+              <option value="hard">困难</option>
+            </select>
+          </div>
+          <div class="hud-item">
+            <span class="label">声音</span>
+            <span class="hud-audio">
+              <button id="audioToggle" type="button" class="hud-audio-btn">开启</button>
+              <input id="audioVolume" class="hud-audio-slider" type="range" min="0" max="100" value="40" />
+            </span>
+          </div>
+          <div class="hud-item">
+            <span class="label">状态</span>
+            <button id="pauseButton" type="button">暂停</button>
+          </div>
+          <div class="hud-shop">
+            <div class="hud-shop-title">积分商店（购买升级）</div>
+            <div class="hud-shop-row">
+              <button id="buyLv2" type="button">购买 2 级（500）</button>
+              <button id="buyLv3" type="button">购买 3 级（1000）</button>
+            </div>
+            <div id="shopHint" class="hud-shop-hint">
+              自动升级：累计得分每 500 升 1 级（最多 3 级）
+            </div>
+          </div>
+
+          <div class="hud-shop">
+            <div class="hud-shop-title">超级技能（积分购买）</div>
+            <div class="hud-shop-row">
+              <button id="buySkillBomb" type="button">解锁 炸弹(Q)（800 | ≥2级）</button>
+              <button id="buySkillShield" type="button">解锁 护盾（1200 | ≥3级）</button>
+            </div>
+            <div id="skillHint" class="hud-shop-hint">
+              炸弹：清屏并获得少量积分；护盾：减伤并延长无敌时间。
+            </div>
+          </div>
+        </section>
+
+        <section class="game-board-wrapper">
+          <canvas id="gameCanvas" width="480" height="720"></canvas>
+
+          <div id="startOverlay" class="overlay visible">
+            <div class="panel">
+              <h2>开始游戏</h2>
+              <p>选择难度后点击下方按钮开始。</p>
+              <button id="startButton">开始战斗</button>
+            </div>
+          </div>
+
+          <div id="gameOverOverlay" class="overlay">
+            <div class="panel">
+              <h2>游戏结束</h2>
+              <p>你的得分：<span id="finalScore">0</span></p>
+              <button id="restartButton">再来一局</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="game-footer">
+        <span>© 2026 飞机大战 Demo</span>
+      </footer>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
+

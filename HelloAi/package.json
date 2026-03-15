@@ -1,0 +1,11 @@
+{
+  "name": "web-plane-shooter",
+  "version": "1.0.0",
+  "description": "A vanilla JS web-based airplane shooter game demo.",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
+
